@@ -18,8 +18,8 @@ main:
     image: /assets/img/papers/abss-framework.png
   - title: Cross-Modality Controlled Molecule Generation with Diffusion Language Model
     authors: Yunzhe Zhang, Yifei Wang, Khanh Vinh Nguyen, and Pengyu Hong
-    venue_short: arXiv
-    venue: Submitted to IEEE Big Data
+    venue_short: IEEE Big Data 2026
+    venue: Accepted to IEEE Big Data 2026
     doi: https://arxiv.org/abs/2508.14748
-    pdf: https://arxiv.org/pdf/2508.14748
+    pdf: https://arxiv.org/pdf/2508.14748v2
     image: /assets/img/papers/cmdlm-intro.png
