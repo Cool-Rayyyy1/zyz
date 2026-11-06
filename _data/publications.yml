@@ -14,6 +14,7 @@ main:
     venue: Accepted to NeurIPS 2026
     doi: https://arxiv.org/abs/2605.19532
     pdf: https://arxiv.org/pdf/2605.19532
+    poster: /assets/poster/ABSS_NeurIPS2026_Poster.pdf
     code: https://github.com/Cool-Rayyyy1/ABSS
     image: /assets/img/papers/abss-framework.png
   - title: Cross-Modality Controlled Molecule Generation with Diffusion Language Model

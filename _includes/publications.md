@@ -31,7 +31,7 @@
       <a href="javascript:void(0)" class="btn btn-sm z-depth-0 pub-tldr-btn" onclick="toggleTldr(this)">TLDR</a>
       {% endif %}
       {% if link.poster %}
-      <a href="{{ link.poster }}" class="btn btn-sm z-depth-0" role="button" target="_blank">POSTER</a>
+      <a href="{{ link.poster | relative_url }}" class="btn btn-sm z-depth-0" role="button" target="_blank">POSTER</a>
       {% endif %}
       {% if link.pdf %}
       <a href="{{ link.pdf }}" class="btn btn-sm z-depth-0" role="button" target="_blank">PDF</a>
