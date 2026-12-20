@@ -1,11 +1,19 @@
-<h2 id="publications" class="pub-section-heading"><a href="{{ site.google_scholar }}" target="_blank" rel="noopener">Publications & Preprints</a></h2>
-
-<div class="publications">
-<ol class="bibliography">
-
 {% assign per_page = 5 %}
-{% assign pub_items = site.data.publications.main %}
+{% assign paper_groups = "main,preprints" | split: "," %}
+{% for group in paper_groups %}
+{% assign pub_items = site.data.publications[group] %}
 {% assign pub_total = pub_items | size %}
+
+{% if group == "main" %}
+<h2 id="publications" class="pub-section-heading"><a href="{{ site.google_scholar }}" target="_blank" rel="noopener">Publications</a></h2>
+{% else %}
+<h2 id="preprints"{% if pub_total > 0 %} class="pub-section-heading"{% endif %}>Preprints</h2>
+{% endif %}
+
+{% if pub_total == 0 %}{% continue %}{% endif %}
+
+<div class="publications" id="papers-{{ group }}">
+<ol class="bibliography">
 
 {% for link in pub_items %}
 <li data-pub-index="{{ forloop.index }}">
@@ -66,13 +74,16 @@
 </ol>
 
 {% if pub_total > per_page %}
-<div class="pub-pagination" id="pub-pagination"></div>
+<div class="pub-pagination"></div>
 {% endif %}
 </div>
 
 {% if pub_total > per_page %}
 <script>
 (function() {
+  var list = document.getElementById('papers-{{ group }}');
+  var items = list.querySelectorAll('[data-pub-index]');
+  var container = list.querySelector('.pub-pagination');
   var perPage = {{ per_page }};
   var total = {{ pub_total }};
   var totalPages = Math.ceil(total / perPage);
@@ -80,7 +91,6 @@
 
   function showPage(page) {
     currentPage = page;
-    var items = document.querySelectorAll('[data-pub-index]');
     items.forEach(function(el) {
       var idx = parseInt(el.getAttribute('data-pub-index'));
       var inPage = idx > (page - 1) * perPage && idx <= page * perPage;
@@ -90,7 +100,6 @@
   }
 
   function renderPagination() {
-    var container = document.getElementById('pub-pagination');
     container.innerHTML = '';
 
     var prev = document.createElement('button');
@@ -118,13 +127,11 @@
     container.appendChild(next);
   }
 
-  if (totalPages <= 1) {
-    document.getElementById('pub-pagination').style.display = 'none';
-  }
   showPage(1);
 })();
 </script>
 {% endif %}
+{% endfor %}
 
 <script>
 function toggleTldr(btn) {

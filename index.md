@@ -14,8 +14,8 @@ I am also interested in **video generation and synthesis**, particularly maintai
 
 {% include_relative _includes/publications.md %}
 
+{% include_relative _includes/work-experience.md %}
+
 {% include_relative _includes/education.md %}
 
 {% include_relative _includes/teaching.md %}
-
-{% include_relative _includes/work-experience.md %}
